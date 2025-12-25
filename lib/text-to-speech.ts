@@ -38,9 +38,13 @@ export class TextToSpeechService {
 
     if (selectedVoiceProfile) {
       try {
-        const voiceProfiles = JSON.parse(localStorage.getItem("voiceProfiles") || "[]");
-        const profile = voiceProfiles.find((v: any) => v.id === selectedVoiceProfile);
-        
+        const voiceProfiles = JSON.parse(
+          localStorage.getItem("voiceProfiles") || "[]"
+        );
+        const profile = voiceProfiles.find(
+          (v: any) => v.id === selectedVoiceProfile
+        );
+
         if (profile && profile.recording) {
           // Note: This plays the user's recorded voice sample
           // Not actual voice synthesis - just for demonstration/reference
@@ -63,7 +67,8 @@ export class TextToSpeechService {
 
       this.audioElement.src = audioUrl;
       this.audioElement.onended = () => resolve();
-      this.audioElement.onerror = () => reject(new Error("Failed to play voice profile"));
+      this.audioElement.onerror = () =>
+        reject(new Error("Failed to play voice profile"));
 
       this.audioElement.play().catch(reject);
     });

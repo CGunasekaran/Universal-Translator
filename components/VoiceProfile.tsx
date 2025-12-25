@@ -1,7 +1,16 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Mic, Upload, Trash2, Play, Square, Volume2, Check, Info } from "lucide-react";
+import {
+  Mic,
+  Upload,
+  Trash2,
+  Play,
+  Square,
+  Volume2,
+  Check,
+  Info,
+} from "lucide-react";
 import toast from "react-hot-toast";
 
 interface VoiceRecording {
@@ -64,10 +73,12 @@ export default function VoiceProfile() {
       };
 
       mediaRecorder.onstop = () => {
-        const audioBlob = new Blob(audioChunksRef.current, { type: "audio/webm" });
+        const audioBlob = new Blob(audioChunksRef.current, {
+          type: "audio/webm",
+        });
         setRecordedAudio(audioBlob);
         stream.getTracks().forEach((track) => track.stop());
-        
+
         if (timerRef.current) {
           clearInterval(timerRef.current);
         }
@@ -77,11 +88,11 @@ export default function VoiceProfile() {
       mediaRecorder.start();
       setIsRecording(true);
       setRecordingDuration(0);
-      
+
       timerRef.current = setInterval(() => {
         setRecordingDuration((prev) => prev + 1);
       }, 1000);
-      
+
       toast.success("Recording started - Speak clearly!");
     } catch (error) {
       toast.error("Failed to access microphone");
@@ -92,11 +103,11 @@ export default function VoiceProfile() {
     if (mediaRecorderRef.current && isRecording) {
       mediaRecorderRef.current.stop();
       setIsRecording(false);
-      
+
       if (timerRef.current) {
         clearInterval(timerRef.current);
       }
-      
+
       toast.success("Recording saved!");
     }
   };
@@ -124,7 +135,7 @@ export default function VoiceProfile() {
 
     const audio = new Audio(audioUrl);
     audioPlayerRef.current = audio;
-    
+
     audio.onended = () => setIsPlaying(null);
     audio.play();
     setIsPlaying(id);
@@ -146,10 +157,10 @@ export default function VoiceProfile() {
     try {
       const reader = new FileReader();
       reader.readAsDataURL(recordedAudio);
-      
+
       reader.onloadend = () => {
         const audioUrl = reader.result as string;
-        
+
         const newProfile: VoiceProfile = {
           id: Date.now().toString(),
           name: voiceName,
@@ -164,13 +175,13 @@ export default function VoiceProfile() {
 
         const updatedProfiles = [...voiceProfiles, newProfile];
         setVoiceProfiles(updatedProfiles);
-        
+
         localStorage.setItem("voiceProfiles", JSON.stringify(updatedProfiles));
         localStorage.setItem("selectedVoiceProfile", newProfile.id);
-        
+
         setSelectedVoice(newProfile.id);
         toast.success("Voice profile created! Will be used for translations.");
-        
+
         setVoiceName("");
         setRecordedAudio(null);
         setRecordingDuration(0);
@@ -187,12 +198,12 @@ export default function VoiceProfile() {
     const updatedProfiles = voiceProfiles.filter((v) => v.id !== id);
     setVoiceProfiles(updatedProfiles);
     localStorage.setItem("voiceProfiles", JSON.stringify(updatedProfiles));
-    
+
     if (selectedVoice === id) {
       setSelectedVoice(null);
       localStorage.removeItem("selectedVoiceProfile");
     }
-    
+
     toast.success("Voice profile deleted");
   };
 
@@ -221,7 +232,8 @@ export default function VoiceProfile() {
               100% Free Voice Recording
             </h3>
             <p className="text-white/70 text-sm">
-              Record your voice sample and use it for text-to-speech. Your voice is stored locally - completely free, no API keys needed!
+              Record your voice sample and use it for text-to-speech. Your voice
+              is stored locally - completely free, no API keys needed!
             </p>
           </div>
         </div>
@@ -234,14 +246,42 @@ export default function VoiceProfile() {
             <Volume2 className="w-7 h-7 text-white" />
           </div>
           <div>
-            <h2 className="text-2xl font-bold text-white">Create Voice Profile</h2>
+            <h2 className="text-2xl font-bold text-white">
+              Create Voice Profile
+            </h2>
             <p className="text-white/70">Record your voice for translations</p>
           </div>
         </div>
 
         <div className="space-y-6">
+          {/* How to Create Voice Profile Info */}
+          <div className="glass p-4 rounded-2xl border border-purple-400/20 bg-purple-400/5">
+            <div className="flex gap-3">
+              <Info className="w-5 h-5 text-purple-400 flex-shrink-0 mt-0.5" />
+              <div className="text-sm text-white/80">
+                <p className="font-semibold text-white mb-2">
+                  How to Create a Voice Profile:
+                </p>
+                <ol className="space-y-1 list-decimal list-inside">
+                  <li>Enter a name for your voice (e.g., "My Voice")</li>
+                  <li>
+                    <strong>Record</strong> your voice OR{" "}
+                    <strong>Upload</strong> an existing audio file
+                  </li>
+                  <li>Click "Create Voice Profile" to save to your browser</li>
+                </ol>
+                <p className="mt-2 text-white/60 text-xs">
+                  💡 Your audio is stored locally in your browser's localStorage
+                  (not on any server)
+                </p>
+              </div>
+            </div>
+          </div>
+
           <div>
-            <label className="block text-white font-medium mb-2">Voice Name</label>
+            <label className="block text-white font-medium mb-2">
+              Voice Name
+            </label>
             <input
               type="text"
               value={voiceName}
@@ -253,7 +293,9 @@ export default function VoiceProfile() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="glass p-6 rounded-2xl border border-white/10">
-              <h3 className="text-lg font-semibold text-white mb-4">Record Audio</h3>
+              <h3 className="text-lg font-semibold text-white mb-4">
+                Record Audio
+              </h3>
               <p className="text-white/60 text-sm mb-4">
                 30-60 seconds recommended
               </p>
@@ -293,7 +335,9 @@ export default function VoiceProfile() {
             </div>
 
             <div className="glass p-6 rounded-2xl border border-white/10">
-              <h3 className="text-lg font-semibold text-white mb-4">Upload Audio</h3>
+              <h3 className="text-lg font-semibold text-white mb-4">
+                Upload Audio
+              </h3>
               <p className="text-white/60 text-sm mb-4">MP3, WAV, WEBM, M4A</p>
               <button
                 onClick={() => fileInputRef.current?.click()}
@@ -324,7 +368,9 @@ export default function VoiceProfile() {
 
       {/* Voice Profiles List */}
       <div className="glass p-8 rounded-3xl shadow-2xl">
-        <h2 className="text-2xl font-bold text-white mb-6">Your Voice Profiles</h2>
+        <h2 className="text-2xl font-bold text-white mb-6">
+          Your Voice Profiles
+        </h2>
 
         <div
           className={`p-6 rounded-2xl mb-4 border-2 transition-all cursor-pointer ${
@@ -340,11 +386,15 @@ export default function VoiceProfile() {
                 <Volume2 className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-white">Default System Voice</h3>
+                <h3 className="text-lg font-semibold text-white">
+                  Default System Voice
+                </h3>
                 <p className="text-white/60 text-sm">Browser's built-in TTS</p>
               </div>
             </div>
-            {selectedVoice === null && <Check className="w-6 h-6 text-green-400" />}
+            {selectedVoice === null && (
+              <Check className="w-6 h-6 text-green-400" />
+            )}
           </div>
         </div>
 
@@ -371,9 +421,12 @@ export default function VoiceProfile() {
                       <Mic className="w-6 h-6 text-white" />
                     </div>
                     <div className="flex-1">
-                      <h3 className="text-lg font-semibold text-white">{profile.name}</h3>
+                      <h3 className="text-lg font-semibold text-white">
+                        {profile.name}
+                      </h3>
                       <span className="text-white/50 text-sm">
-                        {formatDuration(profile.recording.duration)} • {new Date(profile.createdAt).toLocaleDateString()}
+                        {formatDuration(profile.recording.duration)} •{" "}
+                        {new Date(profile.createdAt).toLocaleDateString()}
                       </span>
                     </div>
                   </div>
@@ -389,9 +442,15 @@ export default function VoiceProfile() {
                           : "glass hover:bg-white/20 text-white"
                       }`}
                     >
-                      {isPlaying === profile.id ? <Square className="w-5 h-5" /> : <Play className="w-5 h-5" />}
+                      {isPlaying === profile.id ? (
+                        <Square className="w-5 h-5" />
+                      ) : (
+                        <Play className="w-5 h-5" />
+                      )}
                     </button>
-                    {selectedVoice === profile.id && <Check className="w-6 h-6 text-purple-400" />}
+                    {selectedVoice === profile.id && (
+                      <Check className="w-6 h-6 text-purple-400" />
+                    )}
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
