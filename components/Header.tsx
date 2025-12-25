@@ -19,6 +19,7 @@ export default function Header() {
     { name: "Camera Translation", href: "/camera" },
     { name: "Document Translation", href: "/documents" },
     { name: "Phrasebook", href: "/phrasebook" },
+    { name: "Voice Profile", href: "/voice-profile" },
     { name: "Offline Mode", href: "/offline" },
     { name: "Browser Extension", href: "/extension" },
   ];

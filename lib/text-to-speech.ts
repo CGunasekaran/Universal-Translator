@@ -1,11 +1,12 @@
-import { Language, VoiceSettings } from '@/types';
+import { Language, VoiceSettings } from "@/types";
 
 export class TextToSpeechService {
   private static synthesis: SpeechSynthesis | null = null;
   private static voices: SpeechSynthesisVoice[] = [];
+  private static audioElement: HTMLAudioElement | null = null;
 
   static initialize(): void {
-    if (typeof window === 'undefined') return;
+    if (typeof window === "undefined") return;
 
     this.synthesis = window.speechSynthesis;
 
@@ -18,20 +19,64 @@ export class TextToSpeechService {
     if (this.synthesis) {
       this.synthesis.onvoiceschanged = loadVoices;
     }
+
+    // Initialize audio element for voice cloning
+    this.audioElement = new Audio();
   }
 
   static getVoicesForLanguage(languageCode: string): SpeechSynthesisVoice[] {
     return this.voices.filter((voice) => voice.lang.startsWith(languageCode));
   }
 
-  static speak(
+  static async speak(
+    text: string,
+    languageCode: string,
+    settings?: Partial<VoiceSettings>
+  ): Promise<void> {
+    // Check if using custom voice profile (browser-recorded audio)
+    const selectedVoiceProfile = localStorage.getItem("selectedVoiceProfile");
+
+    if (selectedVoiceProfile) {
+      try {
+        const voiceProfiles = JSON.parse(localStorage.getItem("voiceProfiles") || "[]");
+        const profile = voiceProfiles.find((v: any) => v.id === selectedVoiceProfile);
+        
+        if (profile && profile.recording) {
+          // Note: This plays the user's recorded voice sample
+          // Not actual voice synthesis - just for demonstration/reference
+          return this.playVoiceProfile(profile.recording.audioUrl);
+        }
+      } catch (error) {
+        console.error("Voice profile playback error:", error);
+      }
+    }
+
+    // Use default browser TTS
+    return this.speakWithBrowserTTS(text, languageCode, settings);
+  }
+
+  private static playVoiceProfile(audioUrl: string): Promise<void> {
+    return new Promise((resolve, reject) => {
+      if (!this.audioElement) {
+        this.audioElement = new Audio();
+      }
+
+      this.audioElement.src = audioUrl;
+      this.audioElement.onended = () => resolve();
+      this.audioElement.onerror = () => reject(new Error("Failed to play voice profile"));
+
+      this.audioElement.play().catch(reject);
+    });
+  }
+
+  private static speakWithBrowserTTS(
     text: string,
     languageCode: string,
     settings?: Partial<VoiceSettings>
   ): Promise<void> {
     return new Promise((resolve, reject) => {
       if (!this.synthesis) {
-        reject(new Error('Speech synthesis not supported'));
+        reject(new Error("Speech synthesis not supported"));
         return;
       }
 
@@ -61,17 +106,27 @@ export class TextToSpeechService {
 
   static stop(): void {
     this.synthesis?.cancel();
+    if (this.audioElement) {
+      this.audioElement.pause();
+      this.audioElement.currentTime = 0;
+    }
   }
 
   static pause(): void {
     this.synthesis?.pause();
+    this.audioElement?.pause();
   }
 
   static resume(): void {
     this.synthesis?.resume();
+    this.audioElement?.play();
   }
 
   static isSpeaking(): boolean {
-    return this.synthesis?.speaking || false;
+    return (
+      this.synthesis?.speaking ||
+      (this.audioElement && !this.audioElement.paused) ||
+      false
+    );
   }
 }

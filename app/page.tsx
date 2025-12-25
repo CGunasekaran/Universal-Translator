@@ -242,6 +242,26 @@ export default function HomePage() {
               </div>
             </Link>
 
+            {/* Voice Profile */}
+            <Link
+              href="/voice-profile"
+              className="group glass p-8 rounded-3xl hover:bg-white/20 transition-all hover:scale-105 shadow-2xl"
+            >
+              <div className="w-16 h-16 bg-gradient-to-br from-pink-400 via-pink-500 to-pink-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-xl">
+                <Mic className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-2xl font-bold text-white mb-3">
+                Voice Profile
+              </h3>
+              <p className="text-white/80 mb-4">
+                Clone your voice and use it for translations with ElevenLabs API
+              </p>
+              <div className="flex items-center text-white font-semibold">
+                Setup voice
+                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" />
+              </div>
+            </Link>
+
             {/* Offline Mode */}
             <Link
               href="/offline"
