@@ -1,36 +1,129 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌍 Universal Translator
 
-## Getting Started
+A powerful multi-modal translation application built with Next.js, featuring text, voice, and real-time conversation translation with support for 100+ languages.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-16.1.1-black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)
+![React](https://img.shields.io/badge/React-19-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+## ✨ Features
+
+### Core Translation Modes
+- 📝 **Text Translation** - Type or paste text with support for 5000 characters
+- 🎤 **Voice Translation** - Real-time voice recognition and translation
+- 💬 **Conversation Mode** - Two-way real-time translation for face-to-face conversations
+
+### Advanced Features
+- 📷 **Camera Translation** - OCR for extracting and translating text from images
+- 📄 **Document Translation** - Upload and translate PDF, DOCX, and TXT files
+- 📚 **Phrasebook** - 150+ common phrases organized by category
+- 💾 **Offline Mode** - Download language packs for offline use
+- 🌐 **Browser Extension** - Translate any webpage (coming soon)
+- 📜 **Translation History** - Save and manage your translation history
+
+### Language Support
+- 🌏 **100+ Languages** including English, Spanish, French, German, Chinese, Japanese, Arabic, Hindi, Tamil, Telugu, Kannada, Malayalam, and more
+- 🔍 **Auto-detect** source language
+- ⭐ **Favorite Languages** for quick access
+- 🔊 **Text-to-Speech** for pronunciation
+
+## 🎨 Design
+
+Modern dark theme with glassmorphism effects, featuring:
+- Deep dark navy gradient background with animated color orbs
+- Responsive design optimized for all devices
+- Smooth animations and transitions
+- Intuitive navigation with dropdown menus
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/CGunasekaran/Universal-Translator.git
+cd Universal-Translator
+
+# Install dependencies
+npm install
+
+# Run the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## 🛠️ Technology Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Framework:** Next.js 16.1.1 with Turbopack
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS with custom glassmorphism
+- **Translation APIs:** 
+  - Google Translate (primary)
+  - LibreTranslate (fallback)
+  - MyMemory Translation API (fallback)
+- **Browser APIs:** 
+  - Speech Recognition API
+  - Text-to-Speech API
+- **Icons:** Lucide React
+- **Notifications:** React Hot Toast
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📁 Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+universal-translator/
+├── app/                    # Next.js app directory
+│   ├── api/               # API routes for translation services
+│   ├── camera/            # Camera translation page
+│   ├── conversation/      # Conversation mode page
+│   ├── documents/         # Document translation page
+│   ├── extension/         # Browser extension info page
+│   ├── history/           # Translation history page
+│   ├── offline/           # Offline mode page
+│   ├── phrasebook/        # Phrasebook page
+│   ├── text-translator/   # Text translation page
+│   └── voice-translator/  # Voice translation page
+├── components/            # React components
+├── data/                  # Static data (languages, phrases)
+├── lib/                   # Utility functions and services
+├── types/                 # TypeScript type definitions
+└── public/                # Static assets
+```
 
-## Deploy on Vercel
+## 🤝 Contributing
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This repository is maintained by [Gunasekaran](https://gunasekaran-portfolio.vercel.app/). 
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+For any questions or suggestions, please open an issue.
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 👤 Author
+
+**Gunasekaran**
+- Portfolio: [https://gunasekaran-portfolio.vercel.app/](https://gunasekaran-portfolio.vercel.app/)
+- GitHub: [@CGunasekaran](https://github.com/CGunasekaran)
+
+## 🙏 Acknowledgments
+
+- Translation services powered by Google Translate, LibreTranslate, and MyMemory
+- Icons by Lucide React
+- Built with Next.js and Vercel
+
+---
+
+**© 2025 Gunasekaran. All rights reserved.**
